@@ -49,6 +49,7 @@ elseif (WOW_PROJECT_ID == WOW_PROJECT_CAMELOT) then --  Forever
 	BlockBlizzChatChannels_Frame.ChatChannelNames.LocalDefense = C_ChatInfo.GetChannelShortcutForChannelID(22)
 	BlockBlizzChatChannels_Frame.ChatChannelNames.LookingForGroup = C_ChatInfo.GetChannelShortcutForChannelID(26)
 	BlockBlizzChatChannels_Frame.ChatChannelNames.TradeLocal = C_ChatInfo.GetChannelShortcutForChannelID(46)
+	BlockBlizzChatChannels_Frame.ChatChannelNames.OOC = C_ChatInfo.GetChannelShortcutForChannelID(47)
 
 elseif (WOW_PROJECT_ID == WOW_PROJECT_MISTS_CLASSIC) then
 
@@ -260,6 +261,23 @@ BlockBlizzChatChannels_Frame:SetScript("OnEvent", function(self, event, arg1, ar
 			Settings.CreateCheckbox(category, setting, tooltip)
 		end
 		
+		
+		if (BlockBlizzChatChannels_Frame.ChatChannelNames.OOC) then
+			local variable = "BlockOOC"
+			local name =  string.format(L.BLOCKBLIZZ_OPT_CHECKBOX_NAME, BlockBlizzChatChannels_Frame.ChatChannelNames.OOC)
+			local tooltip = string.format(L.BLOCKBLIZZ_OPT_CHECKBOX_DESC, BlockBlizzChatChannels_Frame.ChatChannelNames.OOC)
+			local defaultValue = false
+			local setting = nil
+			
+
+			setting = Settings.RegisterAddOnSetting(category, variable, variable, BlockBlizzChatChannelsData, type(defaultValue), name, (BlockBlizzChatChannelsData[variable] or defaultValue))
+			
+			
+			Settings.SetOnValueChangedCallback(variable, BlockBlizzChatChannels_Frame.OnSettingChanged)
+			
+			Settings.CreateCheckbox(category, setting, tooltip)
+		end
+		
 
 		
 		
@@ -352,6 +370,16 @@ BlockBlizzChatChannels_Frame:SetScript("OnEvent", function(self, event, arg1, ar
 						ChatFrameMixin.AddChannel(DEFAULT_CHAT_FRAME, BlockBlizzChatChannels_Frame.ChatChannelNames.HardcoreDeaths) -- 12.0.0
 					end				
 				end
+				
+				if (BlockBlizzChatChannels_Frame.ChatChannelNames.OOC) then
+					JoinPermanentChannel(BlockBlizzChatChannels_Frame.ChatChannelNames.OOC)
+					if (ChatFrame_AddChannel) then
+						ChatFrame_AddChannel(DEFAULT_CHAT_FRAME, BlockBlizzChatChannels_Frame.ChatChannelNames.OOC)
+					else
+						ChatFrameMixin.AddChannel(DEFAULT_CHAT_FRAME, BlockBlizzChatChannels_Frame.ChatChannelNames.OOC) -- 12.0.0
+					end				
+				end
+				
 								
 				BlockBlizzChatChannels_Frame.CheckForChatBlock()
 				print(BlockBlizzChatChannels_Frame.TextName .. " " .. L.BLOCKBLIZZ_OPT_REJOIN_CHATOUTPUT)
@@ -451,6 +479,14 @@ function BlockBlizzChatChannels_Frame:CheckForChatBlock()
 			print(BlockBlizzChatChannels_Frame.TextName .. " " ..  string.format(L.BLOCKBLIZZ_LEAVING_CHANNEL, BlockBlizzChatChannels_Frame.ChatChannelNames.HardcoreDeaths, BlockBlizzChatChannels_Frame.TextSlash))
 		end
 	end
+	
+	if (BlockBlizzChatChannels_Frame.ChatChannelNames.OOC and BlockBlizzChatChannelsData["BlockOOC"] == true) then
+		if (GetChannelName((GetChannelName(BlockBlizzChatChannels_Frame.ChatChannelNames.OOC))) > 0) then
+			LeaveChannelByName(BlockBlizzChatChannels_Frame.ChatChannelNames.OOC)
+			print(BlockBlizzChatChannels_Frame.TextName .. " " ..  string.format(L.BLOCKBLIZZ_LEAVING_CHANNEL, BlockBlizzChatChannels_Frame.ChatChannelNames.OOC, BlockBlizzChatChannels_Frame.TextSlash))
+		end
+	end
+	
 end
 
 
