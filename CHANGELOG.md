@@ -1,2 +1,2 @@
-- Initial support for WoW: Forever
-- Updated TOC for 12.1.5 and 1.60.1
+- (Forever) Added OOC Chat Channel to channel list.
+- Updated TOC for 12.1.7

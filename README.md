@@ -14,10 +14,12 @@ This addon allows you to prevent all of your characters on your account from joi
 * LookingForGroup Chat
 * HardcoreDeaths Chat (Era Only)
 * GuildRecruitment Chat (Era Only)
+* Trade(Local) Chat (Forever Only)
+* OOC Chat (Forever Only)
 
 
 ## Compatibility
-* **Midnight** - 12.1.5
+* **Midnight** - 12.1.7
 * **MoP Classic** - 5.5.4
 * **TBC Classic** - 2.5.6
 * **Forever** - 1.60.1
